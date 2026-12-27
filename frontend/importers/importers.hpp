@@ -137,7 +137,7 @@ static inline std::string ReadLine(std::string &str)
 	size_t pos = str.find('\n');
 
 	if (pos == std::string::npos) {
-		pos = str.find(EOF);
+		pos = str.find(static_cast<char>(EOF));
 	}
 
 	if (pos == std::string::npos) {
