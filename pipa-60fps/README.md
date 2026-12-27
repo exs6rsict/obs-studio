@@ -20,6 +20,10 @@ python3 "$here/obs-apply-profile.py" ~/.config/obs-studio-rust
 
 The script expects the default, empty scene. It saves the old profile and scene in `backup-<date>` in the same config folder.
 
+The first time OBS opens, the portal asks what to share: tick **Allow a restore token** and choose the screen. OBS then captures it on every start without asking.
+
+The source is turned for the tablet held in landscape, with Hyprland 0.57.2 and xdg-desktop-portal-hyprland 1.5.0. If your picture is sideways, set the rotation of the "Layar" source to 0 and its bounding box to 2048x1280.
+
 ## Settings
 
 | Setting | Value | Why |
@@ -29,11 +33,21 @@ The script expects the default, empty scene. It saves the old profile and scene 
 | Encoder | `gstreamer-encoder-h264`, `v4l2h264enc` | |
 | Bitrate | 80000 kbps VBR | The driver only produces I-frames, so text needs a high bitrate |
 | Format | Hybrid MP4, H.264 + AAC | |
+| Folder | `~/Videos/Screencasts` | |
+| Source rotation | 90 degrees | The portal and OBS both apply the panel's rotation |
 
 Files grow by about 600 MB per minute.
 
 ## Tested
 
-On one tablet (Fedora 44, kernel 7.1.7, Mesa 26.3.2), with a scrolling text image and the desktop's visual effects off: 60.0 fps, 2 of 600 frames rendered late, none skipped by the encoder, about 340 to 370 MB of RAM. With desktop effects on, an earlier 1920x1200 run dropped to about 54 fps.
+On one tablet (Fedora 44, kernel 7.1.7, Mesa 26.3.2), recording the live screen for 15 to 31 seconds:
 
-Not tested yet: live screen capture, long recordings, and audio/video sync.
+| | Desktop effects off | Desktop effects on |
+|---|---|---|
+| Frames rendered late | 2.1 to 2.5% | 10.3% |
+| Frames skipped by the encoder | 0 to 1.5% | 2.7% |
+| RAM used by OBS | about 250 MB | about 260 MB |
+
+The GPU is the limit, so turn off blur, shadows and animations while recording.
+
+Not tested yet: long recordings, audio/video sync, and recording while a heavy game runs.
